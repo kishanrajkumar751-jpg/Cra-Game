@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#87CEEB">
+    <title>🏎️ Highway Racer - Turbo Edition</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-icon">🏎️</div>
+                <h1 class="logo-title">HIGHWAY RACER</h1>
+                <p class="logo-sub">TURBO EDITION</p>
+            </div>
+            <div class="loading-bar-wrap">
+                <div class="loading-bar-container">
+                    <div id="loading-bar">
+                        <div class="loading-bar-shine"></div>
+                    </div>
+                </div>
+                <div id="loading-percent">0%</div>
+            </div>
+            <div id="loading-text">Initializing engine...</div>
+            <div class="loading-cars">
+                <span class="lcar lcar1">🚗</span>
+                <span class="lcar lcar2">🚕</span>
+                <span class="lcar lcar3">🚙</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== START SCREEN ===== -->
+    <div id="start-screen">
+        <div class="start-bg-overlay"></div>
+        <div class="start-content">
+            <div class="game-title-wrap">
+                <h1 class="game-title">🏎️ HIGHWAY RACER</h1>
+                <p class="game-subtitle">⚡ TURBO EDITION ⚡</p>
+            </div>
+            <div class="car-showcase">
+                <div class="showcase-car">🏎️</div>
+                <div class="showcase-glow"></div>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <span class="f-icon">🏆</span>
+                    <span class="f-text">High Score</span>
+                </div>
+                <div class="feature-card">
+                    <span class="f-icon">🪙</span>
+                    <span class="f-text">Coins</span>
+                </div>
+                <div class="feature-card">
+                    <span class="f-icon">🚦</span>
+                    <span class="f-text">Traffic</span>
+                </div>
+                <div class="feature-card">
+                    <span class="f-icon">⚡</span>
+                    <span class="f-text">Speed</span>
+                </div>
+                <div class="feature-card">
+                    <span class="f-icon">🌟</span>
+                    <span class="f-text">HD Graphics</span>
+                </div>
+                <div class="feature-card">
+                    <span class="f-icon">📱</span>
+                    <span class="f-text">Mobile Ready</span>
+                </div>
+            </div>
+            <button id="start-btn" class="btn-start">
+                <span class="btn-icon">▶</span>
+                <span class="btn-text">START RACE</span>
+            </button>
+            <div class="start-footer">
+                <div id="start-high-score" class="hs-display">🏆 BEST: 0</div>
+                <div class="hs-coins" id="start-total-coins">🪙 COINS: 0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== GAME CANVAS ===== -->
+    <div id="game-container"></div>
+
+    <!-- ===== HUD ===== -->
+    <div id="ui-layer">
+        <!-- Top HUD -->
+        <div class="hud-top">
+            <div class="hud-box score-box">
+                <div class="hud-icon">🏆</div>
+                <div class="hud-info">
+                    <div class="hud-label">SCORE</div>
+                    <div class="hud-value" id="scoreVal">0</div>
+                </div>
+            </div>
+            <div class="hud-center">
+                <div class="speed-gauge">
+                    <div class="gauge-value" id="speedVal">100</div>
+                    <div class="gauge-unit">KM/H</div>
+                </div>
+            </div>
+            <div class="hud-box coin-box">
+                <div class="hud-icon">🪙</div>
+                <div class="hud-info">
+                    <div class="hud-label">COINS</div>
+                    <div class="hud-value" id="coinVal">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Distance Bar -->
+        <div class="distance-bar">
+            <div class="dist-label">DISTANCE</div>
+            <div class="dist-track">
+                <div id="dist-fill" class="dist-fill"></div>
+            </div>
+            <div class="dist-value" id="distVal">0m</div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div id="mobile-controls">
+            <button class="btn-mob btn-left" id="btn-left">
+                <span>◀</span>
+            </button>
+            <div class="mob-center">
+                <div class="mob-speed-ring">
+                    <div id="mob-speed">100</div>
+                    <div class="mob-kmh">KM/H</div>
+                </div>
+            </div>
+            <button class="btn-mob btn-right" id="btn-right">
+                <span>▶</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== PAUSE SCREEN ===== -->
+    <div id="pause-screen">
+        <div class="pause-box">
+            <h2>⏸️ PAUSED</h2>
+            <button class="btn-primary" id="resume-btn">▶ RESUME</button>
+            <button class="btn-secondary" id="pause-home-btn">🏠 MAIN MENU</button>
+        </div>
+    </div>
+
+    <!-- ===== GAME OVER ===== -->
+    <div id="game-over">
+        <div class="go-header">
+            <div class="crash-icon">💥</div>
+            <h1 class="go-title">CRASHED!</h1>
+        </div>
+        <div class="go-stats">
+            <div class="go-stat-box">
+                <div class="go-stat-icon">🏆</div>
+                <div class="go-stat-label">SCORE</div>
+                <div class="go-stat-value" id="go-score">0</div>
+            </div>
+            <div class="go-stat-box highlight">
+                <div class="go-stat-icon">⭐</div>
+                <div class="go-stat-label">BEST</div>
+                <div class="go-stat-value" id="go-best">0</div>
+            </div>
+            <div class="go-stat-box">
+                <div class="go-stat-icon">🪙</div>
+                <div class="go-stat-label">COINS</div>
+                <div class="go-stat-value" id="go-coins">0</div>
+            </div>
+        </div>
+        <div class="go-extra">
+            <div class="go-extra-item">
+                <span>📏 Distance:</span>
+                <span id="go-distance">0m</span>
+            </div>
+            <div class="go-extra-item">
+                <span>⚡ Max Speed:</span>
+                <span id="go-speed">100 km/h</span>
+            </div>
+        </div>
+        <div id="new-best-msg" class="new-best-banner">
+            🎉 NEW BEST SCORE! 🎉
+        </div>
+        <div class="go-buttons">
+            <button class="btn-primary btn-play-again" id="restart-btn">
+                🔄 PLAY AGAIN
+            </button>
+            <button class="btn-reward" id="watch-ad-btn">
+                📺 WATCH AD → x2 COINS
+            </button>
+            <button class="btn-secondary" id="home-btn">
+                🏠 MAIN MENU
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts - ORDER MATTERS -->
+    <script src="js/ads.js"></script>
+    <script type="module">
+        import { initGame } from './js/main.js';
+        window.onload = () => initGame();
+    </script>
+</body>
+</html>
